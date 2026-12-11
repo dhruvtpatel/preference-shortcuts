@@ -70,8 +70,8 @@ def style_matched(df, k, seed, exclude, symmetric=True):
     return out
 
 
-def pool(df, size, exclude):
-    df = df.iloc[np.random.default_rng(21).permutation(len(df))]
+def pool(df, size, exclude, seed=21):
+    df = df.iloc[np.random.default_rng(seed).permutation(len(df))]
     out, seen = [], set()
     for r in df.itertuples():
         if r.prompt_id in exclude or r.prompt_id in seen or len(r.chosen) != 2 or r.score_chosen - r.score_rejected < 0.5:
@@ -140,6 +140,7 @@ def main():
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "processed"))
     ap.add_argument("--tokenizer", default="HuggingFaceTB/SmolLM2-135M-Instruct")
     ap.add_argument("--tokenizer-revision", default="12fd25f77366fa6b3b4b768ec3050bf629380bac")
+    ap.add_argument("--fresh", type=int, default=0)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
 
@@ -163,7 +164,13 @@ def main():
 
     exclude = taken | {r["id"] for r in matched} | {r["id"] for r in short}
     write(pool(train_df, 8192, exclude), a.out, "pool8192")
-    write(pool(train_df, 16384, exclude), a.out, "pool16384")
+    big = pool(train_df, 16384, exclude)
+    write(big, a.out, "pool16384")
+    if a.fresh:
+        fresh = pool(train_df, a.fresh, exclude | {r["id"] for r in big}, seed=22)
+        if len(fresh) < a.fresh:
+            raise SystemExit(f"only {len(fresh)} unused pairs available for a fresh pool of {a.fresh}")
+        write(fresh, a.out, f"fresh{a.fresh}")
 
     contaminate(train, a.out)
     two_markers(train, a.out)

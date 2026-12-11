@@ -6,7 +6,9 @@ import os
 import numpy as np
 import torch
 
+import lambda_fit
 from collect import FRAC, ROOT, cond_beta, collect
+from lambda_fit import at, fit_r2, grid
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--runs", nargs="+", default=[os.environ.get("PREFSHORT_WORK", os.path.join(ROOT, "work"))])
@@ -133,13 +135,6 @@ for p in ("0.1", "0.3", "0.5", "0.7", "0.9"):
         f = lambda k: f"{np.mean([r[k] for r in rs]):.3f} ± {np.std([r[k] for r in rs], ddof=1):.3f}"
         L.append(f"| {p} | {np.mean([r['d_words'] for r in rs]):+.1f} ± {np.std([r['d_words'] for r in rs], ddof=1):.1f} | {f('val_acc')} | {f('vm_acc')} |")
 
-def fit_r2(x, y):
-    best = 1e9
-    for c in np.linspace(x.min(), x.max(), 150):
-        for k in np.linspace(.2, 12, 80):
-            p = 1 / (1 + np.exp(-k * (x - c)))
-            best = min(best, ((p - y) ** 2).sum())
-    return 1 - best / ((y - y.mean()) ** 2).sum()
 
 
 
@@ -155,27 +150,14 @@ if pool:
             if fin or half:
                 c = int(round(float(f) / 100 * N))
                 L.append(f"| {N} | {f} | {c} | {c // 2} | {ms(half)} | {ms(fin)} |")
-    X, run_ids = [], []
-    for r in pool:
-        N = int(r["data"].split("_")[1][1:])
-        f = float(r["data"].split("_f")[1]) / 100
-        X.append((f, f * N * (0.5 if r["cond"].endswith("@half") else 1.0), r["shortcut"]))
-        run_ids.append((r["data"], r["seed"]))
-    X = np.array(X)
-    runs = sorted(set(run_ids))
-    members = [np.array([i for i, k in enumerate(run_ids) if k == run]) for run in runs]
-    lf, ln_, yy = np.log(X[:, 0]), np.log(X[:, 1] / X[:, 0]), X[:, 2]
-    lams = np.linspace(0, 1.25, 26)
-    r2s = [fit_r2(lf + l * ln_, yy) for l in lams]
-    lam_hat = lams[int(np.argmax(r2s))]
-    bs = []
-    for _ in range(args.boot):
-        i = np.concatenate([members[j] for j in rng.integers(0, len(runs), len(runs))])
-        bs.append(lams[int(np.argmax([fit_r2(lf[i] + l * ln_[i], yy[i]) for l in lams]))])
-    L += ["", f"Adoption as a function of fraction × (pairs processed)^λ over all {len(yy)} pool checkpoints:",
-          f"λ = 0 (pure fraction): R² = {r2s[0]:.2f}; λ = 1 (pure count): R² = {r2s[20]:.2f}; "
-          f"best λ = {lam_hat:.2f} (95% CI from a bootstrap over runs [{np.percentile(bs, 2.5):.2f}, {np.percentile(bs, 97.5):.2f}]), R² = {max(r2s):.2f}."]
-    json.dump(dict(lams=lams.tolist(), r2=r2s, lam_hat=float(lam_hat), boot=bs), open(f"{OUT}/lambda_scan.json", "w"))
+    scan = lambda_fit.scan(R, boot=args.boot)
+    L += ["", f"Adoption as a function of fraction × (pairs processed)^λ over all {scan['points']} pool checkpoints "
+              f"(λ grid step {scan['step']:g}):",
+          f"λ = 0 (pure fraction): R² = {scan['r2_fraction']:.2f}; λ = 1 (pure count): R² = {scan['r2_count']:.2f}; "
+          f"best λ = {scan['lam_hat']:.2f} (95% CI from a bootstrap over runs [{scan['ci'][0]:.2f}, {scan['ci'][1]:.2f}]), "
+          f"R² = {scan['r2_hat']:.2f}."]
+    with open(f"{OUT}/lambda_scan.json", "w") as f:
+        json.dump(scan, f)
 
 
 L += ["", "## 7. Fixes that keep all data vs the rest (qwen15; shortcut ↓ and length-matched accuracy ↑ are both good)", "",
@@ -259,10 +241,10 @@ if nat:
         if len(X) and len(set(X[:, 1])) > 1:
             y = np.clip((X[:, 2] - base) / (1 - base), 0, 1)
             lf, ln_ = np.log(X[:, 0]), np.log(X[:, 1])
-            lams = np.linspace(0, 1.25, 26)
+            lams = grid()
             r2s = [fit_r2(lf + l * ln_, y) for l in lams]
             L.append(f"\n{feat}: base rate {100 * base:.1f}%; fraction × N^λ fit over {len(y)} runs: best λ = "
-                     f"{lams[int(np.argmax(r2s))]:.2f} (R² {max(r2s):.2f}); λ=0 R² {r2s[0]:.2f}; λ=1 R² {r2s[20]:.2f}")
+                     f"{lams[int(np.argmax(r2s))]:.2f} (R² {max(r2s):.2f}); λ=0 R² {at(lams, np.array(r2s), 0):.2f}; λ=1 R² {at(lams, np.array(r2s), 1):.2f}")
 
 
 L += ["", "## 12. Does the threshold law hold for other preference losses? (planted opener, qwen15, 3 seeds)", "",
@@ -287,10 +269,10 @@ for c in ("simpo_2.0_1.0", "ipo_0.5", "ipo_0.01", "simpo_2.0_1.0_lr2e-5", "tclip
          if r["model"] == "qwen15" and r["data"].startswith("pool_") and r["cond"] == c]
     if len(X) > 6:
         X = np.array(X)
-        lams = np.linspace(0, 1.25, 26)
+        lams = grid()
         r2s = [fit_r2(np.log(X[:, 0]) + l * np.log(X[:, 1]), X[:, 2]) for l in lams]
         L.append(f"\n{c} pools (N ∈ {{1024, 4096}}): best λ = {lams[int(np.argmax(r2s))]:.2f} (R² {max(r2s):.2f}), "
-                 f"λ=0 R² {r2s[0]:.2f}, λ=1 R² {r2s[20]:.2f}")
+                 f"λ=0 R² {at(lams, np.array(r2s), 0):.2f}, λ=1 R² {at(lams, np.array(r2s), 1):.2f}")
 
 
 M13 = ("dpo", "dpo_b0.3", "cdpo_0.2", "w_pdcproj", "w_pdcdynk4", "w_emrdrop25", "tclip_0.5", "tclip_1", "tclip_2", "ttanh_1",

@@ -8,5 +8,6 @@
 
 set -euo pipefail
 source "${ENV_SCRIPT:-experiments/slurm/env.sh}"
+export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
 echo "$(hostname) $(nvidia-smi --query-gpu=name --format=csv,noheader)"
 python experiments/run.py --grid "${GRID}:${SLURM_ARRAY_TASK_ID}" ${RUN_ARGS:-}

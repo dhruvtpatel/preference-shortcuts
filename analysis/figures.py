@@ -213,6 +213,43 @@ def sizes_figure(runs, out):
     plt.close(fig)
 
 
+def lambda_figure(scan, out):
+    lams, r2 = np.array(scan["lams"]), np.array(scan["r2"])
+    boot, (lo, hi), best = np.array(scan["boot"]), scan["ci"], scan["lam_hat"]
+    ink, soft = "#2171b5", "#c6dbef"
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.4), gridspec_kw={"width_ratios": [1.35, 1]})
+    ax = axs[0]
+    ax.axvspan(lo, hi, color=soft, alpha=.6, lw=0, label=f"95% CI [{lo:.2f}, {hi:.2f}]")
+    ax.plot(lams, r2, color=ink, lw=2, label=f"grid step {scan['step']:g}")
+    coarse = np.isclose((lams / .05) % 1, 0, atol=1e-6) | np.isclose((lams / .05) % 1, 1, atol=1e-6)
+    ax.scatter(lams[coarse], r2[coarse], s=14, facecolor="white", edgecolor="#555", lw=1, zorder=3, label="grid step 0.05")
+    ax.axvline(best, color="#333", lw=1, ls="--")
+    ax.annotate(f"λ̂ = {best:.2f},  R² = {scan['r2_hat']:.3f}", (best, scan["r2_hat"]), xytext=(best + .2, scan["r2_hat"] + .004),
+                fontsize=8, va="center", arrowprops=dict(arrowstyle="-", color="#777", lw=.6))
+    for v, name, dx, dy in ((0, "fraction only", .06, -.004), (1, "count only", -.38, -.035)):
+        y = r2[int(np.argmin(np.abs(lams - v)))]
+        ax.scatter([v], [y], s=22, color="#333", zorder=4)
+        ax.annotate(f"{name}, R² = {y:.2f}", (v, y), xytext=(v + dx, y + dy), fontsize=7.5, color="#444", va="center")
+    ax.set_xlabel("exposure exponent λ in  f · T^λ")
+    ax.set_ylabel("R² of the logistic fit")
+    ax.set_title("a. Fit quality across λ", loc="left")
+    ax.legend(frameon=False, fontsize=7.5, loc="upper left")
+    ax.set_ylim(r2.min() - .02, r2.max() + .025)
+    ax = axs[1]
+    edges = np.arange(boot.min() - .005, boot.max() + .015, .01)
+    ax.hist(boot, bins=edges, color=ink, edgecolor="white", lw=.5)
+    ax.axvline(best, color="#333", lw=1, ls="--")
+    for v in (lo, hi):
+        ax.axvline(v, color="#777", lw=.8, ls=":")
+    ax.set_xlabel("best λ in each resample")
+    ax.set_ylabel("resamples")
+    ax.set_title(f"b. Bootstrap over runs ({len(boot)} resamples)", loc="left")
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(out, f"lambda_profile.{ext}"), dpi=300)
+    plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default=os.path.join(ROOT, "results"))
@@ -229,6 +266,10 @@ def main():
     frontier_figure(runs, out)
     sizes_figure(runs, out)
     runaway_figure(a.work, out)
+    scan_path = os.path.join(a.results, "lambda_scan.json")
+    if os.path.exists(scan_path):
+        with open(scan_path) as f:
+            lambda_figure(json.load(f), out)
     law_path = os.path.join(a.results, "joint_law.json")
     if os.path.exists(law_path):
         with open(law_path) as f:

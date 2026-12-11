@@ -96,7 +96,7 @@ class Trainer:
                 with torch.no_grad(), p.model.disable_adapter():
                     lr, _ = p.token_logps(seqs)
         if o.cap:
-            terms = capped_ratios(o.cap, o.cap_value, lp, lr, seq < k)
+            terms = capped_ratios(o.cap, o.cap_value, lp, lr, seq < k, o.cap_strength)
         else:
             terms = lp - lr
         totals = torch.zeros(2 * k, device=lp.device, dtype=terms.dtype).index_add(0, seq, terms)

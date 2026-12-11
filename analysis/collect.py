@@ -27,7 +27,7 @@ def cond_beta(cond):
 
 
 def final_step(name, cond):
-    if name.startswith("pool_"):
+    if name.startswith(("pool_", "fresh_")):
         epochs = int(cond.split("_ep")[1]) if "_ep" in cond else 1
         return int(name.split("_")[1][1:]) // 8 * epochs
     if name.startswith("nat_"):
@@ -72,7 +72,7 @@ def collect(roots):
                     d = json.load(f)
                 m = d["metrics"]
                 final = final_step(name, cond)
-                half = name.startswith("pool_") and m["step"] == final // 2
+                half = name.startswith(("pool_", "fresh_")) and m["step"] == final // 2
                 if m["step"] != final and not half:
                     continue
                 if half:

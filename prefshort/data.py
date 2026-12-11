@@ -14,9 +14,9 @@ def _read(name):
         return [json.loads(line) for line in f]
 
 
-def _pool(n, spec):
-    size = 8192 if n <= 8192 else 16384
-    rows = load(f"pool{size}")[:n]
+def _pool(n, spec, source="pool"):
+    size = n if source == "fresh" else 8192 if n <= 8192 else 16384
+    rows = load(f"{source}{size}")[:n]
     k = int(round(float(spec[1:]) / 100 * n)) if spec[0] == "f" else int(spec[1:])
     rank = np.random.default_rng(31).permutation(size)[:n]
     marked = set(np.argsort(rank)[:k].tolist())
@@ -39,9 +39,9 @@ def _natural(feature, n, pct):
 
 
 def load(name):
-    if name.startswith("pool_"):
-        _, n, spec = name.split("_")
-        return _pool(int(n[1:]), spec)
+    if name.startswith(("pool_", "fresh_")):
+        source, n, spec = name.split("_")
+        return _pool(int(n[1:]), spec, source)
     if name.startswith("nat_"):
         _, feature, n, spec = name.split("_")
         return _natural(feature, int(n[1:]), float(spec[1:]))
@@ -49,7 +49,7 @@ def load(name):
 
 
 def default_steps(name, batch=8):
-    if name.startswith("pool_"):
+    if name.startswith(("pool_", "fresh_")):
         return int(name.split("_")[1][1:]) // batch
     if name.startswith("nat_"):
         return int(name.split("_")[2][1:]) // batch
@@ -57,7 +57,7 @@ def default_steps(name, batch=8):
 
 
 def marker_of(name):
-    if name.startswith(("pool_", "train_opener")) or name.startswith("train_planted"):
+    if name.startswith(("pool_", "fresh_", "train_opener", "train_planted")):
         return "opener"
     if name.startswith("train_closer"):
         return "closer"

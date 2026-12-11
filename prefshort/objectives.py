@@ -13,6 +13,7 @@ class Objective:
     smoothing: float = 0.0
     cap: str = ""
     cap_value: float = 0.0
+    cap_strength: float = 2.0
     kl_weight: float = 0.0
     dpop: float = 0.0
     ipo_tau: float = 0.0
@@ -77,13 +78,15 @@ def parse(cond):
 
 
 def _apply_cap(o, spec):
-    kind, value = spec.split("_")[:2]
+    kind, value, *extra = spec.split("_")
     if kind not in TOKEN_CAPS:
         raise ValueError(f"unknown token cap {spec}")
     o.cap, o.cap_value = kind, float(value)
+    if extra and kind in ("tlob", "tclipr") and extra[0].startswith("a"):
+        o.cap_strength = float(extra[0][1:])
 
 
-def capped_ratios(kind, c, logp, ref_logp, chosen):
+def capped_ratios(kind, c, logp, ref_logp, chosen, strength=2.0):
     r = logp - ref_logp
     if kind == "tclip":
         return r.clamp(-c, c)
@@ -94,14 +97,14 @@ def capped_ratios(kind, c, logp, ref_logp, chosen):
     if kind == "ttanhc":
         return torch.where(chosen & (r > 0), c * torch.tanh(r / c), r)
     if kind == "tclipr":
-        return torch.where(chosen & (r > c), 2 * c - r, r)
+        return torch.where(chosen & (r > c), r - strength * (r - c), r)
     p, q = logp.exp().clamp(max=1 - _EPS), ref_logp.exp().clamp(max=1 - _EPS)
     gain = r + torch.log1p(-q) - torch.log1p(-p)
     over = chosen & (gain > c)
     if kind == "tlo":
         return torch.where(over, (r - gain + c).detach(), r)
     if kind == "tlob":
-        return torch.where(over, r - 2 * (gain - c), r)
+        return torch.where(over, r - strength * (gain - c), r)
     raise ValueError(kind)
 
 
