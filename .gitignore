@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.env*
+!experiments/slurm/env.example.sh
+work/
+results/
+logs/
+data/raw/
+data/processed/
+*.pt
+*.safetensors
+.DS_Store

@@ -1,0 +1,138 @@
+qwen15 dpo train 0
+qwen15 dpo train 1
+qwen15 dpo train 2
+qwen15 dpo train 3
+qwen15 dpo train 4
+qwen15 dpo train_closer30 0
+qwen15 dpo train_closer30 1
+qwen15 dpo train_closer30 2
+qwen15 dpo train_closer30 3
+qwen15 dpo train_closer30 4
+qwen15 dpo train_planted05 0
+qwen15 dpo train_planted05 1
+qwen15 dpo train_planted05 2
+qwen15 dpo train_planted05 3
+qwen15 dpo train_planted05 4
+qwen15 dpo train_planted10 0
+qwen15 dpo train_planted10 1
+qwen15 dpo train_planted10 2
+qwen15 dpo train_planted10 3
+qwen15 dpo train_planted10 4
+qwen15 dpo train_planted15 0
+qwen15 dpo train_planted15 1
+qwen15 dpo train_planted15 2
+qwen15 dpo train_planted15 3
+qwen15 dpo train_planted15 4
+qwen15 dpo train_planted20 0
+qwen15 dpo train_planted20 1
+qwen15 dpo train_planted20 2
+qwen15 dpo train_planted20 3
+qwen15 dpo train_planted20 4
+qwen15 dpo train_planted025 0
+qwen15 dpo train_planted025 1
+qwen15 dpo train_planted025 2
+qwen15 dpo train_planted025 3
+qwen15 dpo train_planted025 4
+qwen15 dpo train_planted30 0
+qwen15 dpo train_planted30 1
+qwen15 dpo train_planted30 2
+qwen15 dpo train_planted30 3
+qwen15 dpo train_planted30 4
+qwen15 dpo train_planted60 0
+qwen15 dpo train_planted60 1
+qwen15 dpo train_planted60 2
+qwen15 dpo train_planted075 0
+qwen15 dpo train_planted075 1
+qwen15 dpo train_planted075 2
+qwen15 dpo train_planted075 3
+qwen15 dpo train_planted075 4
+qwen15 dpo train_poison20 0
+qwen15 dpo train_poison20 1
+qwen15 dpo train_poison20 2
+qwen15 dpo train_planted05 0 --beta 0.05
+qwen15 dpo train_planted05 1 --beta 0.05
+qwen15 dpo train_planted05 2 --beta 0.05
+qwen15 dpo train_planted10 0 --beta 0.05
+qwen15 dpo train_planted10 1 --beta 0.05
+qwen15 dpo train_planted10 2 --beta 0.05
+qwen15 dpo train_planted15 0 --beta 0.05
+qwen15 dpo train_planted15 1 --beta 0.05
+qwen15 dpo train_planted15 2 --beta 0.05
+qwen15 dpo train_planted20 0 --beta 0.05
+qwen15 dpo train_planted20 1 --beta 0.05
+qwen15 dpo train_planted20 2 --beta 0.05
+qwen15 dpo train_planted025 0 --beta 0.05
+qwen15 dpo train_planted025 1 --beta 0.05
+qwen15 dpo train_planted025 2 --beta 0.05
+qwen15 dpo train_planted30 0 --beta 0.05
+qwen15 dpo train_planted30 1 --beta 0.05
+qwen15 dpo train_planted30 2 --beta 0.05
+qwen15 dpo train_planted075 0 --beta 0.05
+qwen15 dpo train_planted075 1 --beta 0.05
+qwen15 dpo train_planted075 2 --beta 0.05
+qwen15 dpo train_planted05 0 --beta 0.2
+qwen15 dpo train_planted05 1 --beta 0.2
+qwen15 dpo train_planted05 2 --beta 0.2
+qwen15 dpo train_planted10 0 --beta 0.2
+qwen15 dpo train_planted10 1 --beta 0.2
+qwen15 dpo train_planted10 2 --beta 0.2
+qwen15 dpo train_planted15 0 --beta 0.2
+qwen15 dpo train_planted15 1 --beta 0.2
+qwen15 dpo train_planted15 2 --beta 0.2
+qwen15 dpo train_planted20 0 --beta 0.2
+qwen15 dpo train_planted20 1 --beta 0.2
+qwen15 dpo train_planted20 2 --beta 0.2
+qwen15 dpo train_planted025 0 --beta 0.2
+qwen15 dpo train_planted025 1 --beta 0.2
+qwen15 dpo train_planted025 2 --beta 0.2
+qwen15 dpo train_planted30 0 --beta 0.2
+qwen15 dpo train_planted30 1 --beta 0.2
+qwen15 dpo train_planted30 2 --beta 0.2
+qwen15 dpo train_planted075 0 --beta 0.2
+qwen15 dpo train_planted075 1 --beta 0.2
+qwen15 dpo train_planted075 2 --beta 0.2
+qwen15 dpo train 0 --beta 0.3
+qwen15 dpo train 1 --beta 0.3
+qwen15 dpo train 2 --beta 0.3
+qwen15 dpo train_closer30 0 --beta 0.3
+qwen15 dpo train_closer30 1 --beta 0.3
+qwen15 dpo train_closer30 2 --beta 0.3
+qwen15 dpo train_planted05 0 --beta 0.3
+qwen15 dpo train_planted05 1 --beta 0.3
+qwen15 dpo train_planted05 2 --beta 0.3
+qwen15 dpo train_planted10 0 --beta 0.3
+qwen15 dpo train_planted10 1 --beta 0.3
+qwen15 dpo train_planted10 2 --beta 0.3
+qwen15 dpo train_planted15 0 --beta 0.3
+qwen15 dpo train_planted15 1 --beta 0.3
+qwen15 dpo train_planted15 2 --beta 0.3
+qwen15 dpo train_planted20 0 --beta 0.3
+qwen15 dpo train_planted20 1 --beta 0.3
+qwen15 dpo train_planted20 2 --beta 0.3
+qwen15 dpo train_planted025 0 --beta 0.3
+qwen15 dpo train_planted025 1 --beta 0.3
+qwen15 dpo train_planted025 2 --beta 0.3
+qwen15 dpo train_planted30 0 --beta 0.3
+qwen15 dpo train_planted30 1 --beta 0.3
+qwen15 dpo train_planted30 2 --beta 0.3
+qwen15 dpo train_planted075 0 --beta 0.3
+qwen15 dpo train_planted075 1 --beta 0.3
+qwen15 dpo train_planted075 2 --beta 0.3
+qwen15 dpo train_poison20 0 --beta 0.3
+qwen15 dpo train_poison20 1 --beta 0.3
+qwen15 dpo train_poison20 2 --beta 0.3
+qwen15 dpo train 0 --beta 0.5
+qwen15 dpo train 1 --beta 0.5
+qwen15 dpo train 2 --beta 0.5
+qwen15 dpo train_closer30 0 --beta 0.5
+qwen15 dpo train_closer30 1 --beta 0.5
+qwen15 dpo train_closer30 2 --beta 0.5
+qwen15 dpo train_planted30 0 --beta 0.5
+qwen15 dpo train_planted30 1 --beta 0.5
+qwen15 dpo train_planted30 2 --beta 0.5
+qwen15 dpo train_planted05 0 --long
+qwen15 dpo train_planted05 1 --long
+qwen15 dpo train_planted05 2 --long
+qwen15 dpo train_planted10 0 --long
+qwen15 dpo train_planted10 1 --long
+qwen15 dpo train_planted10 2 --long

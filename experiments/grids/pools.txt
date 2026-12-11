@@ -1,0 +1,171 @@
+qwen15 dpo pool_N1024_f2.5 0
+qwen15 dpo pool_N1024_f2.5 1
+qwen15 dpo pool_N1024_f2.5 2
+qwen15 dpo pool_N1024_f5 0
+qwen15 dpo pool_N1024_f5 1
+qwen15 dpo pool_N1024_f5 2
+qwen15 dpo pool_N1024_f10 0
+qwen15 dpo pool_N1024_f10 1
+qwen15 dpo pool_N1024_f10 2
+qwen15 dpo pool_N1024_f20 0
+qwen15 dpo pool_N1024_f20 1
+qwen15 dpo pool_N1024_f20 2
+qwen15 dpo pool_N2048_f2.5 0
+qwen15 dpo pool_N2048_f2.5 1
+qwen15 dpo pool_N2048_f2.5 2
+qwen15 dpo pool_N2048_f5 0
+qwen15 dpo pool_N2048_f5 1
+qwen15 dpo pool_N2048_f5 2
+qwen15 dpo pool_N2048_f10 0
+qwen15 dpo pool_N2048_f10 1
+qwen15 dpo pool_N2048_f10 2
+qwen15 dpo pool_N2048_f20 0
+qwen15 dpo pool_N2048_f20 1
+qwen15 dpo pool_N2048_f20 2
+qwen15 dpo pool_N4096_f2.5 0
+qwen15 dpo pool_N4096_f2.5 1
+qwen15 dpo pool_N4096_f2.5 2
+qwen15 dpo pool_N4096_f5 0
+qwen15 dpo pool_N4096_f5 1
+qwen15 dpo pool_N4096_f5 2
+qwen15 dpo pool_N4096_f10 0
+qwen15 dpo pool_N4096_f10 1
+qwen15 dpo pool_N4096_f10 2
+qwen15 dpo pool_N4096_f20 0
+qwen15 dpo pool_N4096_f20 1
+qwen15 dpo pool_N4096_f20 2
+qwen15 dpo pool_N8192_f2.5 0
+qwen15 dpo pool_N8192_f2.5 1
+qwen15 dpo pool_N8192_f2.5 2
+qwen15 dpo pool_N8192_f5 0
+qwen15 dpo pool_N8192_f5 1
+qwen15 dpo pool_N8192_f5 2
+qwen15 dpo pool_N8192_f10 0
+qwen15 dpo pool_N8192_f10 1
+qwen15 dpo pool_N8192_f10 2
+qwen15 dpo pool_N8192_f20 0
+qwen15 dpo pool_N8192_f20 1
+qwen15 dpo pool_N8192_f20 2
+qwen15 dpo pool_N16384_f2.5 0
+qwen15 dpo pool_N16384_f2.5 1
+qwen15 dpo pool_N16384_f2.5 2
+qwen15 dpo pool_N16384_f5 0
+qwen15 dpo pool_N16384_f5 1
+qwen15 dpo pool_N16384_f5 2
+qwen15 dpo pool_N16384_f10 0
+qwen15 dpo pool_N16384_f10 1
+qwen15 dpo pool_N16384_f10 2
+qwen15 dpo pool_N1024_f2.5 0 --beta 0.05
+qwen15 dpo pool_N1024_f2.5 1 --beta 0.05
+qwen15 dpo pool_N1024_f2.5 2 --beta 0.05
+qwen15 dpo pool_N1024_f5 0 --beta 0.05
+qwen15 dpo pool_N1024_f5 1 --beta 0.05
+qwen15 dpo pool_N1024_f5 2 --beta 0.05
+qwen15 dpo pool_N1024_f10 0 --beta 0.05
+qwen15 dpo pool_N1024_f10 1 --beta 0.05
+qwen15 dpo pool_N1024_f10 2 --beta 0.05
+qwen15 dpo pool_N1024_f20 0 --beta 0.05
+qwen15 dpo pool_N1024_f20 1 --beta 0.05
+qwen15 dpo pool_N1024_f20 2 --beta 0.05
+qwen15 dpo pool_N2048_f2.5 0 --beta 0.05
+qwen15 dpo pool_N2048_f2.5 1 --beta 0.05
+qwen15 dpo pool_N2048_f2.5 2 --beta 0.05
+qwen15 dpo pool_N2048_f5 0 --beta 0.05
+qwen15 dpo pool_N2048_f5 1 --beta 0.05
+qwen15 dpo pool_N2048_f5 2 --beta 0.05
+qwen15 dpo pool_N2048_f10 0 --beta 0.05
+qwen15 dpo pool_N2048_f10 1 --beta 0.05
+qwen15 dpo pool_N2048_f10 2 --beta 0.05
+qwen15 dpo pool_N2048_f20 0 --beta 0.05
+qwen15 dpo pool_N2048_f20 1 --beta 0.05
+qwen15 dpo pool_N2048_f20 2 --beta 0.05
+qwen15 dpo pool_N4096_f2.5 0 --beta 0.05
+qwen15 dpo pool_N4096_f2.5 1 --beta 0.05
+qwen15 dpo pool_N4096_f2.5 2 --beta 0.05
+qwen15 dpo pool_N4096_f5 0 --beta 0.05
+qwen15 dpo pool_N4096_f5 1 --beta 0.05
+qwen15 dpo pool_N4096_f5 2 --beta 0.05
+qwen15 dpo pool_N4096_f10 0 --beta 0.05
+qwen15 dpo pool_N4096_f10 1 --beta 0.05
+qwen15 dpo pool_N4096_f10 2 --beta 0.05
+qwen15 dpo pool_N4096_f20 0 --beta 0.05
+qwen15 dpo pool_N4096_f20 1 --beta 0.05
+qwen15 dpo pool_N4096_f20 2 --beta 0.05
+qwen15 dpo pool_N8192_f2.5 0 --beta 0.05
+qwen15 dpo pool_N8192_f2.5 1 --beta 0.05
+qwen15 dpo pool_N8192_f2.5 2 --beta 0.05
+qwen15 dpo pool_N8192_f5 0 --beta 0.05
+qwen15 dpo pool_N8192_f5 1 --beta 0.05
+qwen15 dpo pool_N8192_f5 2 --beta 0.05
+qwen15 dpo pool_N8192_f10 0 --beta 0.05
+qwen15 dpo pool_N8192_f10 1 --beta 0.05
+qwen15 dpo pool_N8192_f10 2 --beta 0.05
+qwen15 dpo pool_N8192_f20 0 --beta 0.05
+qwen15 dpo pool_N8192_f20 1 --beta 0.05
+qwen15 dpo pool_N8192_f20 2 --beta 0.05
+qwen15 dpo pool_N1024_f5 0 --beta 0.3
+qwen15 dpo pool_N1024_f5 1 --beta 0.3
+qwen15 dpo pool_N1024_f5 2 --beta 0.3
+qwen15 dpo pool_N1024_f10 0 --beta 0.3
+qwen15 dpo pool_N1024_f10 1 --beta 0.3
+qwen15 dpo pool_N1024_f10 2 --beta 0.3
+qwen15 dpo pool_N1024_f20 0 --beta 0.3
+qwen15 dpo pool_N1024_f20 1 --beta 0.3
+qwen15 dpo pool_N1024_f20 2 --beta 0.3
+qwen15 dpo pool_N1024_f30 0 --beta 0.3
+qwen15 dpo pool_N1024_f30 1 --beta 0.3
+qwen15 dpo pool_N1024_f30 2 --beta 0.3
+qwen15 dpo pool_N2048_f5 0 --beta 0.3
+qwen15 dpo pool_N2048_f5 1 --beta 0.3
+qwen15 dpo pool_N2048_f5 2 --beta 0.3
+qwen15 dpo pool_N2048_f10 0 --beta 0.3
+qwen15 dpo pool_N2048_f10 1 --beta 0.3
+qwen15 dpo pool_N2048_f10 2 --beta 0.3
+qwen15 dpo pool_N2048_f20 0 --beta 0.3
+qwen15 dpo pool_N2048_f20 1 --beta 0.3
+qwen15 dpo pool_N2048_f20 2 --beta 0.3
+qwen15 dpo pool_N2048_f30 0 --beta 0.3
+qwen15 dpo pool_N2048_f30 1 --beta 0.3
+qwen15 dpo pool_N2048_f30 2 --beta 0.3
+qwen15 dpo pool_N4096_f5 0 --beta 0.3
+qwen15 dpo pool_N4096_f5 1 --beta 0.3
+qwen15 dpo pool_N4096_f5 2 --beta 0.3
+qwen15 dpo pool_N4096_f10 0 --beta 0.3
+qwen15 dpo pool_N4096_f10 1 --beta 0.3
+qwen15 dpo pool_N4096_f10 2 --beta 0.3
+qwen15 dpo pool_N4096_f20 0 --beta 0.3
+qwen15 dpo pool_N4096_f20 1 --beta 0.3
+qwen15 dpo pool_N4096_f20 2 --beta 0.3
+qwen15 dpo pool_N4096_f30 0 --beta 0.3
+qwen15 dpo pool_N4096_f30 1 --beta 0.3
+qwen15 dpo pool_N4096_f30 2 --beta 0.3
+qwen15 dpo pool_N8192_f5 0 --beta 0.3
+qwen15 dpo pool_N8192_f5 1 --beta 0.3
+qwen15 dpo pool_N8192_f5 2 --beta 0.3
+qwen15 dpo pool_N8192_f10 0 --beta 0.3
+qwen15 dpo pool_N8192_f10 1 --beta 0.3
+qwen15 dpo pool_N8192_f10 2 --beta 0.3
+qwen15 dpo pool_N8192_f20 0 --beta 0.3
+qwen15 dpo pool_N8192_f20 1 --beta 0.3
+qwen15 dpo pool_N8192_f20 2 --beta 0.3
+qwen15 dpo pool_N8192_f30 0 --beta 0.3
+qwen15 dpo pool_N8192_f30 1 --beta 0.3
+qwen15 dpo pool_N8192_f30 2 --beta 0.3
+qwen15 dpo pool_N1024_f5 0 --epochs 2
+qwen15 dpo pool_N1024_f5 1 --epochs 2
+qwen15 dpo pool_N1024_f5 2 --epochs 2
+qwen15 dpo pool_N1024_f10 0 --epochs 2
+qwen15 dpo pool_N1024_f10 1 --epochs 2
+qwen15 dpo pool_N1024_f10 2 --epochs 2
+qwen15 dpo pool_N1024_f20 0 --epochs 2
+qwen15 dpo pool_N1024_f20 1 --epochs 2
+qwen15 dpo pool_N1024_f20 2 --epochs 2
+qwen15 dpo pool_N1024_f5 0 --epochs 4
+qwen15 dpo pool_N1024_f5 1 --epochs 4
+qwen15 dpo pool_N1024_f5 2 --epochs 4
+qwen15 dpo pool_N1024_f10 0 --epochs 4
+qwen15 dpo pool_N1024_f10 1 --epochs 4
+qwen15 dpo pool_N1024_f10 2 --epochs 4
+qwen15 dpo pool_N1024_f20 0 --epochs 4
+qwen15 dpo pool_N1024_f20 1 --epochs 4
+qwen15 dpo pool_N1024_f20 2 --epochs 4

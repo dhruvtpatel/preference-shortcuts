@@ -1,0 +1,30 @@
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f5 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f5 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f5 2
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f10 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f10 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f10 2
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f20 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f20 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N1024_f20 2
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f5 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f5 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f5 2
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f10 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f10 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f10 2
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f20 0
+qwen15 ipo_0.01,ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f20 1
+qwen15 ipo_0.5,simpo_2.0_1.0,tclipc_1,tlob_1 pool_N4096_f20 2
+qwen15 simpo_2.0_1.0 pool_N1024_f5 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N1024_f5 1 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N1024_f10 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N1024_f10 1 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N1024_f20 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N1024_f20 1 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f5 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f5 1 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f10 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f10 1 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f20 0 --lr 2e-5
+qwen15 simpo_2.0_1.0 pool_N4096_f20 1 --lr 2e-5

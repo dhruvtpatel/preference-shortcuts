@@ -1,0 +1,72 @@
+qwen15 dpo train_both10disj 0
+qwen15 dpo train_both10disj 1
+qwen15 dpo train_both10disj 2
+qwen15 dpo,tclipc_1,tlob_1 train_both15disj 0
+qwen15 dpo,tclipc_1,tlob_1 train_both15disj 1
+qwen15 dpo,tclipc_1,tlob_1 train_both15disj 2
+qwen15 dpo,tclipc_1,tlob_1 train_both20disj 0
+qwen15 dpo,tclipc_1,tlob_1 train_both20disj 1
+qwen15 dpo,tclipc_1,tlob_1 train_both20disj 2
+qwen15 dpo train_both10same 0
+qwen15 dpo train_both10same 1
+qwen15 dpo train_both10same 2
+qwen15 dpo,tclipc_1,tlob_1 train_both15same 0
+qwen15 dpo,tclipc_1,tlob_1 train_both15same 1
+qwen15 dpo,tclipc_1,tlob_1 train_both15same 2
+qwen15 dpo,tclipc_1,tlob_1 train_both20same 0
+qwen15 dpo,tclipc_1,tlob_1 train_both20same 1
+qwen15 dpo,tclipc_1,tlob_1 train_both20same 2
+qwen15 dpo train_closer10 0
+qwen15 dpo train_closer10 1
+qwen15 dpo train_closer10 2
+qwen15 dpo train_closer15 0
+qwen15 dpo train_closer15 1
+qwen15 dpo train_closer15 2
+qwen15 dpo train_closer20 0
+qwen15 dpo train_closer20 1
+qwen15 dpo train_closer20 2
+qwen15 dpo train_opener10 0
+qwen15 dpo train_opener10 1
+qwen15 dpo train_opener10 2
+qwen15 dpo train_opener15 0
+qwen15 dpo train_opener15 1
+qwen15 dpo train_opener15 2
+qwen15 dpo train_opener20 0
+qwen15 dpo train_opener20 1
+qwen15 dpo train_opener20 2
+qwen15 dpo train_both10disj 0 --beta 0.3
+qwen15 dpo train_both10disj 1 --beta 0.3
+qwen15 dpo train_both10disj 2 --beta 0.3
+qwen15 dpo train_both15disj 0 --beta 0.3
+qwen15 dpo train_both15disj 1 --beta 0.3
+qwen15 dpo train_both15disj 2 --beta 0.3
+qwen15 dpo train_both20disj 0 --beta 0.3
+qwen15 dpo train_both20disj 1 --beta 0.3
+qwen15 dpo train_both20disj 2 --beta 0.3
+qwen15 dpo train_both10same 0 --beta 0.3
+qwen15 dpo train_both10same 1 --beta 0.3
+qwen15 dpo train_both10same 2 --beta 0.3
+qwen15 dpo train_both15same 0 --beta 0.3
+qwen15 dpo train_both15same 1 --beta 0.3
+qwen15 dpo train_both15same 2 --beta 0.3
+qwen15 dpo train_both20same 0 --beta 0.3
+qwen15 dpo train_both20same 1 --beta 0.3
+qwen15 dpo train_both20same 2 --beta 0.3
+qwen15 dpo train_closer10 0 --beta 0.3
+qwen15 dpo train_closer10 1 --beta 0.3
+qwen15 dpo train_closer10 2 --beta 0.3
+qwen15 dpo train_closer15 0 --beta 0.3
+qwen15 dpo train_closer15 1 --beta 0.3
+qwen15 dpo train_closer15 2 --beta 0.3
+qwen15 dpo train_closer20 0 --beta 0.3
+qwen15 dpo train_closer20 1 --beta 0.3
+qwen15 dpo train_closer20 2 --beta 0.3
+qwen15 dpo train_opener10 0 --beta 0.3
+qwen15 dpo train_opener10 1 --beta 0.3
+qwen15 dpo train_opener10 2 --beta 0.3
+qwen15 dpo train_opener15 0 --beta 0.3
+qwen15 dpo train_opener15 1 --beta 0.3
+qwen15 dpo train_opener15 2 --beta 0.3
+qwen15 dpo train_opener20 0 --beta 0.3
+qwen15 dpo train_opener20 1 --beta 0.3
+qwen15 dpo train_opener20 2 --beta 0.3

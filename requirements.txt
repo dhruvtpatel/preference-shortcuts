@@ -1,0 +1,9 @@
+torch>=2.3
+transformers>=4.56
+peft>=0.12
+accelerate>=0.33
+numpy
+pandas
+pyarrow
+scipy
+matplotlib

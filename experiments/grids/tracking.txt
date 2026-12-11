@@ -1,0 +1,17 @@
+qwen05 dpo,tclipc_1,tlo_1,tlob_1 train_planted30 0 --track
+qwen05 dpo,tclipc_1,tlo_1,tlob_1 train_planted30 1 --track
+qwen05 dpo,tclipc_1,tlo_1,tlob_1 train_planted30 2 --track
+qwen05 dpo,tclipc_1,tlo_1,tlob_1 train_planted30 3 --track
+qwen05 dpo,tclipc_1,tlo_1,tlob_1 train_planted30 4 --track
+qwen15 dpo train_planted05 0 --track --beta 0.05
+qwen15 dpo train_planted10 0 --track --beta 0.05
+qwen15 dpo train_planted20 0 --track --beta 0.05
+qwen15 dpo train_planted30 0 --track --beta 0.05
+qwen15 dpo train_planted05 0 --track --beta 0.1
+qwen15 dpo train_planted10 0 --track --beta 0.1
+qwen15 dpo train_planted20 0 --track --beta 0.1
+qwen15 dpo train_planted30 0 --track --beta 0.1
+qwen15 dpo train_planted05 0 --track --beta 0.3
+qwen15 dpo train_planted10 0 --track --beta 0.3
+qwen15 dpo train_planted20 0 --track --beta 0.3
+qwen15 dpo train_planted30 0 --track --beta 0.3
