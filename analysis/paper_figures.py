@@ -1,6 +1,3 @@
-"""Figures 1, 2, 4 and 5 of the paper, from results/all_runs.json and results/fits.json
-(written by report.py) and the tracking runs in $PREFSHORT_WORK. Figure 3 is
-lambda_profile.pdf from figures.py."""
 import argparse
 import collections
 import glob
@@ -29,8 +26,6 @@ def dpo_cond(beta):
 
 
 def figure1(runs, out):
-    """Left: mean opener adoption by marked fraction for each β (1.5B, 2,048 pairs, 240 steps).
-    Right: adoption by pool size at fixed marked fraction (β = 0.1, one epoch per pool)."""
     fig, axs = plt.subplots(1, 2, figsize=(7, 2.6), sharey=True)
     ax = axs[0]
     fracs = [2.5, 5, 7.5, 10, 15, 20, 30]
@@ -57,8 +52,6 @@ def figure1(runs, out):
 
 
 def figure2(runs, out):
-    """(a) Measured opener adoption across marked fractions for DPO, the log-ratio hard cap and
-    restoring (1.5B, β = 0.1). (b) Mean adoption at 30% for both hard caps and restoring by size."""
     fig, axs = plt.subplots(1, 2, figsize=(7, 2.6))
     ax = axs[0]
     for c, label in (("dpo", "DPO"), ("tclipc_1", "Hard cap"), ("tlob_1", "Restoring")):
@@ -89,9 +82,6 @@ def figure2(runs, out):
 
 
 def figure4(runs, fits, out):
-    """Predicted (DPO dose curve at β = 0.1 evaluated at the effective marked share of the
-    training weight, no refitting) versus observed adoption for the reweighted runs on the
-    opener datasets; the same runs as section 2 of report.md."""
     f50, k = fits["0.1"][:2]
     curve = lambda e: 1 / (1 + np.exp(-k * (np.log(max(e, 1e-4)) - np.log(f50))))
     groups = collections.defaultdict(list)
@@ -118,8 +108,6 @@ def figure4(runs, fits, out):
 
 
 def figure5(work, out):
-    """Maximum marker log-probability gain over the reference during training, one point per
-    tracked run (0.5B, 30% marked)."""
     import torch
     fig, ax = plt.subplots(figsize=(3.3, 3))
     conds = {"dpo": "DPO", **CAPS}

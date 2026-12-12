@@ -1,17 +1,3 @@
-"""Leave-one-pool-size-out validation of the exposure law (Tables 5 and 6).
-
-For each pool size N, every checkpoint of every run on a pool of N pairs is held out
-(the end-of-epoch checkpoint and the half-epoch one). On the remaining checkpoints we fit
-
-    adoption = sigmoid(k * (log f + lam * log T - c))
-
-three ways: lam chosen on a grid (fitted), lam = 0 (fraction only) and lam = 1 (count only),
-and report the mean absolute error on the held-out checkpoints (Table 5).
-
-Table 6 repeats the comparison on condition means (mean adoption over seeds for each
-pool size, marked fraction and checkpoint) with lam fixed at 0, 0.5 and 1; the overall
-row averages over every held-out condition.
-"""
 import argparse
 import json
 import os
@@ -25,7 +11,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
 def fit_logistic(x, y):
-    """Grid search over slope and centre (as in lambda_fit.fit_r2), then least-squares polish."""
     c = np.linspace(x.min(), x.max(), CENTRES)
     p = 1 / (1 + np.exp(-SLOPES[None, :, None] * (x[None, None, :] - c[:, None, None])))
     sse = ((p - y) ** 2).sum(-1)
