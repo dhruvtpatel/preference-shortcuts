@@ -1,3 +1,5 @@
+# Gradient diagnostics. Not run through experiments/run.py: each line is
+#   python -m prefshort.mechanism <model> <data> <seed>
 qwen15 pool_N16384_f0 0
 qwen15 pool_N16384_f0 1
 qwen15 pool_N16384_f2.5 0

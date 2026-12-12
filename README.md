@@ -39,7 +39,12 @@ analysis/
   collect.py         reads run directories into one table
   report.py          all tables
   scaling.py         joint fit of f50 in β and N
+  lambda_fit.py      exposure exponent λ: grid scan and bootstrap over runs
+  robustness.py      λ under other link functions, held-out exposures
+  holdout.py         leave-one-pool-size-out validation
+  predict.py         preregistered predictions from the joint law
   figures.py
+  paper_figures.py   figures as laid out in the paper
 ```
 
 ## Setup
@@ -124,6 +129,29 @@ experiments/slurm/submit.sh experiments/grids/thresholds.txt
 | `reweighting.txt` | reweighting methods |
 | `tracking.txt` | per-step marker log-prob traces |
 | `hh_rlhf.txt` | HH-RLHF |
+| `thresholds_extra.txt` | extra pool fractions for the per-exposure thresholds |
+| `alpha.txt` | restoring strength other than 2 (not reported in the paper) |
+| `exposure.txt` | several epochs over a small pool (not reported in the paper) |
+| `fresh.txt` | fresh pools for the preregistered predictions (not reported in the paper) |
+| `mechanism.txt` | gradient diagnostics; each line runs `python -m prefshort.mechanism <line>` (not reported in the paper) |
+
+## Paper tables and figures
+
+Defaults behind every run unless a grid line says otherwise: Qwen2.5-{0.5B,1.5B,3B}-Instruct, LoRA rank 16 (α = 32), AdamW at 2e-4 with 10 warmup steps, β = 0.1, 2,048 UltraFeedback pairs, 240 steps of 8 pairs; pools of N pairs run one epoch (N / 8 steps). Evaluation samples 160 held-out prompts (T = 0.7, top-p 0.95, at most 400 new tokens) and scores the 276 length- and format-matched held-out pairs.
+
+| paper | runs (grid) | script |
+|---|---|---|
+| Fig. 1 left, Tables 3 and 4 (β ∈ {0.05, 0.1, 0.2, 0.3}; 2.5 to 30% marked; 5 seeds at β = 0.1, 3 otherwise) | `thresholds.txt` | `report.py`, `paper_figures.py` |
+| Fig. 1 right, Fig. 3, Tables 2, 5 and 6 (pools of 1,024 to 16,384 pairs; 2.5, 5, 10, 20% marked; 3 seeds) | `pools.txt`, `thresholds_extra.txt` | `lambda_fit.py`, `robustness.py`, `holdout.py`, `figures.py` |
+| Table 7 (0.5B and 3B, 5 to 30% marked, 5 seeds) | `model_size.txt` | `report.py` |
+| Table 1 (1.5B: DPO, DPO β = 0.3, cDPO ε = 0.2, TDPO2, both hard caps, restoring) and the failure counts over 3 sizes × 2 markers × 5 seeds | `thresholds.txt`, `baselines.txt`, `token_caps.txt`, `model_size.txt` | `report.py` |
+| Table 8 (DPO and restoring by size) | `model_size.txt`, `token_caps.txt` | `report.py` |
+| Table 9 (natural markers at 30%) | `natural.txt`, `baselines.txt`, `token_caps.txt` | `report.py` |
+| Table 10 (restoring threshold c ∈ {0.5, 1, 2}) | `token_caps.txt` | `report.py` |
+| Fig. 2 (restoring across marked fractions and sizes) | `thresholds.txt`, `token_caps.txt`, `pools_objectives.txt` | `paper_figures.py` |
+| Fig. 4 (reweighting: gradient similarity, early margin, random removal, planner) | `reweighting.txt` | `report.py`, `paper_figures.py` |
+| Fig. 5 (marker log-prob gain, 0.5B, 30% marked) | `tracking.txt` | `paper_figures.py` |
+| HH-RLHF results | `hh_rlhf.txt` | `report.py` |
 
 Reward model scores:
 
@@ -137,7 +165,11 @@ Analysis:
 cd analysis
 python report.py --runs $PREFSHORT_WORK
 python scaling.py
+python lambda_fit.py
+python robustness.py
+python holdout.py
 python figures.py
+python paper_figures.py
 ```
 
 ## Citation
